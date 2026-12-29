@@ -1,0 +1,35 @@
+{
+  "name": "ben-studios",
+  "version": "1.0.0",
+  "description": "Official Ben Studios website",
+  "scripts": {
+    "dev": "vite",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build && tsx scripts/prerender.tsx"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "framer-motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "private": true,
+  "engines": {
+    "node": "^24.0.0"
+  }
+}
