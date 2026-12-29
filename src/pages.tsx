@@ -281,7 +281,7 @@ export function Legal({ kind }: { kind: LegalKind }) {
     <PageIntro label="Ben Studios" title={t[kind]} lead={privacy ? t.privacyLead : t.imprintLead} />
     <div className="shell page-body">
       <div className="prose-copy legal-copy">
-        {!studio.operatorAddress && <aside className="legal-note">
+        {privacy && !studio.operatorAddress && <aside className="legal-note">
           <strong>{t.legalDraft}</strong>
           <p>{legalDraftNotice[language]}</p>
         </aside>}
@@ -294,7 +294,7 @@ export function Legal({ kind }: { kind: LegalKind }) {
               <dt>{t.legalCountry}</dt>
               <dd>{studio.operatorCountry[language]}</dd>
               <dt>{t.legalAddress}</dt>
-              <dd>{studio.operatorAddress ?? t.legalAddressPending}</dd>
+              <dd>{studio.operatorAddress ?? (privacy ? t.legalAddressPending : t.imprintAddressPlaceholder)}</dd>
               <dt>{t.legalEmail}</dt>
               <dd>{studio.email ? <a href={'mailto:' + studio.email}>{studio.email}</a> : t.legalEmailPending}</dd>
             </dl>
