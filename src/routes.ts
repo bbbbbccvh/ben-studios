@@ -1,4 +1,4 @@
-import { articles, games, pirateHero, type Language } from './content'
+import { articles, games, type Language } from './content'
 import { translations } from './i18n'
 
 export function localizedPath(language: Language, path = '/') {
@@ -40,18 +40,10 @@ export function pageMetadata(pathname: string) {
   const [label, description] = game ? [game.name, game.summary[language]]
     : article ? [article.title[language], article.excerpt[language]]
       : labels[path] ?? [t.notFound, t.notFoundText]
-  const studioArtwork = {
-    src: 'images/ben-studios-mark.webp',
-    width: 560,
-    height: 167,
-    alt: { en: 'Ben Studios logo', de: 'Ben-Studios-Logo' },
-  }
-  const image = game ? game.cover ?? studioArtwork : article?.image ?? pirateHero
   return {
     ...route,
     title: path === '/' ? 'Ben Studios · ' + label : label + ' · Ben Studios',
     description,
-    image,
     type: article ? 'article' : 'website',
   }
 }

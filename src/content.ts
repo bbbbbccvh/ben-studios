@@ -24,6 +24,7 @@ export interface Game {
   platforms?: Localized[]
   releaseDate?: string
   features?: Localized[]
+  credits?: { name: string; role: Localized }[]
   requirements?: Localized
   screenshots?: Artwork[]
   trailer?: {
@@ -138,6 +139,14 @@ export const games: Game[] = [
       url: 'https://www.roblox.com/share?code=649883d1cc723f4ca0696b5eb9c8054c&type=ExperienceDetails&stamp=1798548833554',
       label: { en: 'Play on Roblox', de: 'Auf Roblox spielen' },
     },
+  },
+  {
+    slug: 'banner-of-the-fallen',
+    name: 'Banner of the Fallen',
+    status: 'soon',
+    platforms: [{ en: 'Roblox', de: 'Roblox' }],
+    summary: { en: 'An upcoming Roblox game from Ben Studios.', de: 'Ein kommendes Roblox-Spiel von Ben Studios.' },
+    credits: [{ name: 'Dominik Peter Jahn', role: { en: 'Co-developer', de: 'Mitentwickler' } }],
   },
   {
     slug: 'shooter',

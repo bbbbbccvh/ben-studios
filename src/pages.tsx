@@ -133,7 +133,7 @@ export function GamePage({ game }: { game: Game }) {
   const updates = articles.filter(article => article.game === game.slug)
   const destination = path('/games/' + game.slug + '/')
   const platforms = game.platforms?.map(platform => platform[language]).join(', ')
-  const hasDetails = Boolean(game.description || game.genre || platforms || game.releaseDate || game.requirements || game.features?.length)
+  const hasDetails = Boolean(game.description || game.genre || platforms || game.releaseDate || game.requirements || game.features?.length || game.credits?.length)
   const details = [
     [t.genre, game.genre?.[language]],
     [t.status, game.status ? statuses[game.status][language] : undefined],
@@ -157,6 +157,10 @@ export function GamePage({ game }: { game: Game }) {
           {game.description && <><h2>{t.aboutGame}</h2><p>{game.description[language]}</p></>}
           {game.features?.length ? <><h2>{t.features}</h2><ul>{game.features.map(feature => <li key={feature.en}>{feature[language]}</li>)}</ul></> : null}
           {game.requirements && <><h2>{t.requirements}</h2><p>{game.requirements[language]}</p></>}
+          {game.credits?.length ? <>
+            <h2>{t.credits}</h2>
+            <ul>{game.credits.map(credit => <li key={credit.name}>{credit.name} · {credit.role[language]}</li>)}</ul>
+          </> : null}
         </div>
         <aside className="game-details" aria-label={t.information}>
           <h2>{t.information}</h2>
